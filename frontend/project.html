@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project — CV Platform</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<div class="page-wrapper">
+  <nav class="navbar">
+    <a class="navbar-brand" href="/"><div class="brand-logo">👁</div><span class="gradient-text">CV Platform</span></a>
+    <div class="navbar-links">
+      <a href="/" class="nav-link">Dashboard</a>
+      <a href="#" class="nav-link active" id="proj-nav-name">Project</a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="page-breadcrumb"><a href="/">Dashboard</a> / <span id="bc-name">Project</span></div>
+
+    <!-- Project Header -->
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+      <div>
+        <h1 id="proj-title" class="gradient-text">Loading…</h1>
+        <p id="proj-desc" style="color:var(--text-secondary);margin-top:.25rem;"></p>
+        <div id="proj-classes-badges" style="margin-top:.5rem;display:flex;gap:.4rem;flex-wrap:wrap;"></div>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <a id="btn-train" href="#" class="btn btn-cyan">⚡ Train</a>
+        <a id="btn-infer" href="#" class="btn btn-ghost">🔍 Test</a>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('images')">Images</button>
+      <button class="tab-btn" onclick="switchTab('classes')">Classes</button>
+      <button class="tab-btn" onclick="switchTab('settings')">Settings</button>
+    </div>
+
+    <!-- Images Tab -->
+    <div id="tab-images">
+      <!-- Upload Drop Zone -->
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
+        <div class="dropzone-icon">📁</div>
+        <div class="dropzone-text"><strong>Drag & drop images here</strong><br/>or click to browse (JPG, PNG, WEBP)</div>
+        <input type="file" id="file-input" multiple accept="image/*" style="display:none" onchange="uploadFiles(this.files)"/>
+      </div>
+      <div id="upload-progress" style="display:none;margin:1rem 0;">
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;">
+          <span class="spinner"></span><span id="upload-status">Uploading…</span>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="upload-bar" style="width:0%"></div></div>
+      </div>
+
+      <div class="section-header" style="margin-top:1.5rem;">
+        <h3 id="image-count-label">Images</h3>
+        <span class="badge badge-purple" id="total-images-badge">0 images</span>
+      </div>
+
+      <div id="images-container">
+        <div class="empty-state"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- Classes Tab -->
+    <div id="tab-classes" style="display:none;">
+      <div class="card"><div class="card-body">
+        <h3 style="margin-bottom:1rem;">Manage Classes</h3>
+        <div class="form-group">
+          <label>Class Names <span style="color:var(--text-muted);font-weight:400;">(comma-separated)</span></label>
+          <input type="text" id="classes-input" placeholder="e.g. dog, cat, person"/>
+        </div>
+        <button class="btn btn-primary" onclick="saveClasses()">Save Classes</button>
+        <div id="class-preview" style="margin-top:1rem;display:flex;gap:.4rem;flex-wrap:wrap;"></div>
+      </div></div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div id="tab-settings" style="display:none;">
+      <div class="card"><div class="card-body">
+        <h3 style="margin-bottom:1rem;">Project Settings</h3>
+        <div class="form-group"><label>Name</label><input type="text" id="settings-name"/></div>
+        <div class="form-group"><label>Description</label><textarea id="settings-desc" rows="3"></textarea></div>
+        <div style="display:flex;gap:.5rem;">
+          <button class="btn btn-primary" onclick="saveSettings()">Save Changes</button>
+          <button class="btn btn-danger" onclick="deleteProject()">Delete Project</button>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/project.js"></script>
+</body>
+</html>

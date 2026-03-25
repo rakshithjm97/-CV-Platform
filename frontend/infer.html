@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inference — CV Platform</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+  <style>
+    .infer-layout { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:flex-start; }
+    @media (max-width:900px) { .infer-layout { grid-template-columns:1fr; } }
+    .result-img-wrap { border-radius:var(--radius-md); overflow:hidden; background:var(--bg-surface); border:1px solid var(--glass-border); }
+    .result-img-wrap img { width:100%; display:block; }
+    #infer-dropzone { max-height:280px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .det-row { display:flex; align-items:center; gap:.5rem; padding:.5rem 0; border-bottom:1px solid rgba(255,255,255,.04); }
+    .det-color-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+    .conf-bar-wrap { flex:1; background:var(--bg-surface); border-radius:99px; height:5px; overflow:hidden; }
+    .conf-bar { height:100%; border-radius:99px; }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <nav class="navbar">
+    <a class="navbar-brand" href="/"><div class="brand-logo">👁</div><span class="gradient-text">CV Platform</span></a>
+    <div class="navbar-links">
+      <a href="/" class="nav-link">Dashboard</a>
+      <a id="proj-link" href="#" class="nav-link">Project</a>
+      <a href="#" class="nav-link active">Test</a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="page-breadcrumb"><a href="/">Dashboard</a> / <a id="bc-proj" href="#">Project</a> / Test</div>
+    <h1 style="margin-bottom:.25rem;">Model Inference</h1>
+    <p id="proj-subtitle" style="color:var(--text-secondary);margin-bottom:2rem;">Upload an image and test your trained model.</p>
+
+    <div class="infer-layout">
+
+      <!-- Upload + Results card -->
+      <div>
+        <div class="card" style="margin-bottom:1rem;">
+          <div class="card-header"><h3>📤 Upload Image</h3></div>
+          <div class="card-body">
+            <div class="dropzone" id="infer-dropzone" onclick="document.getElementById('infer-file').click()">
+              <div class="dropzone-icon">🖼️</div>
+              <div class="dropzone-text"><strong>Drop image to test</strong><br/>or click to browse</div>
+              <input type="file" id="infer-file" accept="image/*" style="display:none" onchange="runInference(this.files[0])"/>
+            </div>
+            <div id="infer-status" style="display:none;margin-top:1rem;text-align:center;">
+              <div class="spinner" style="margin:0 auto .5rem;"></div>
+              <div style="color:var(--text-secondary);font-size:.875rem;" id="infer-status-text">Running inference…</div>
+            </div>
+            <div id="infer-meta" style="display:none;margin-top:1rem;display:flex;gap:.75rem;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+
+        <!-- Result Image -->
+        <div id="result-img-card" style="display:none;" class="card">
+          <div class="card-header"><h3>🎯 Result</h3></div>
+          <div class="card-body" style="padding:.75rem;">
+            <div class="result-img-wrap"><img id="result-img" src="" alt="Detection result"/></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detections Table -->
+      <div class="card">
+        <div class="card-header">
+          <h3>📋 Detections</h3>
+          <span class="badge badge-purple" id="det-count">0 objects</span>
+        </div>
+        <div class="card-body" id="detections-body">
+          <div class="empty-state" style="padding:2rem 0;">
+            <div class="empty-state-icon">🔍</div>
+            <p>Upload an image to see detections.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="/js/api.js"></script>
+<script src="/js/infer.js"></script>
+</body>
+</html>

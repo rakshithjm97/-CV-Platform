@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Train — CV Platform</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<div class="page-wrapper">
+  <nav class="navbar">
+    <a class="navbar-brand" href="/"><div class="brand-logo">👁</div><span class="gradient-text">CV Platform</span></a>
+    <div class="navbar-links">
+      <a href="/" class="nav-link">Dashboard</a>
+      <a id="proj-link" href="#" class="nav-link">Project</a>
+      <a href="#" class="nav-link active">Train</a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="page-breadcrumb"><a href="/">Dashboard</a> / <a id="bc-proj" href="#">Project</a> / Train</div>
+    <h1 style="margin-bottom:.5rem;">Model Training</h1>
+    <p id="proj-subtitle" style="color:var(--text-secondary);margin-bottom:2rem;">Configure and train a YOLOv8 model on your annotated dataset.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:1.5rem;align-items:flex-start;" id="train-layout">
+
+      <!-- Config Card -->
+      <div class="card">
+        <div class="card-header"><h3>⚙️ Training Config</h3></div>
+        <div class="card-body">
+          <div class="form-group">
+            <label>Epochs</label>
+            <input type="number" id="epochs-input" value="10" min="1" max="300"/>
+            <p style="font-size:.75rem;color:var(--text-muted);margin-top:.25rem;">More epochs = better accuracy, but slower</p>
+          </div>
+          <div class="form-group">
+            <label>Batch Size</label>
+            <select id="batch-input">
+              <option value="4">4 (low VRAM)</option>
+              <option value="8">8</option>
+              <option value="16" selected>16 (default)</option>
+              <option value="32">32</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Image Size</label>
+            <select id="imgsz-input">
+              <option value="320">320 (fast)</option>
+              <option value="640" selected>640 (default)</option>
+              <option value="1280">1280 (accurate)</option>
+            </select>
+          </div>
+          <div id="dataset-summary" style="background:var(--bg-surface);border-radius:var(--radius-sm);padding:.75rem;margin-bottom:1rem;font-size:.85rem;color:var(--text-secondary);">
+            Loading dataset info…
+          </div>
+          <button class="btn btn-primary btn-lg" style="width:100%;" id="train-btn" onclick="startTraining()">
+            ⚡ Start Training
+          </button>
+          <p style="font-size:.75rem;color:var(--text-muted);margin-top:.5rem;text-align:center;">
+            Training runs in the background. You can close this tab and come back.
+          </p>
+        </div>
+      </div>
+
+      <!-- Jobs Column -->
+      <div>
+        <!-- Active Job -->
+        <div id="active-job-card" style="display:none;" class="card" style="margin-bottom:1rem;">
+          <div class="card-header">
+            <h3>🔄 Active Training Job</h3>
+            <span class="badge badge-amber" id="job-status-badge">Running</span>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;">
+              <div class="spinner"></div>
+              <span id="job-status-text" style="color:var(--text-secondary);">Preparing dataset…</span>
+            </div>
+            <div class="progress-bar-wrap" style="margin-bottom:1rem;">
+              <div class="progress-bar-fill" id="job-progress-bar" style="width:10%;"></div>
+            </div>
+            <div id="job-log" style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--text-secondary);background:var(--bg-deep);padding:.75rem;border-radius:var(--radius-sm);min-height:60px;max-height:120px;overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <!-- Past Jobs -->
+        <div class="card">
+          <div class="card-header"><h3>📊 Training History</h3></div>
+          <div class="card-body" id="jobs-list">
+            <div class="empty-state" style="padding:2rem 0;">
+              <div class="spinner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="/js/api.js"></script>
+<script src="/js/train.js"></script>
+</body>
+</html>

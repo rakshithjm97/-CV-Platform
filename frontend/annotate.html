@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Annotate — CV Platform</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+  <style>
+    body { overflow: hidden; }
+    .annotate-page { display:flex; flexDirection:column; height:100vh; }
+    .annotate-topbar {
+      display:flex; align-items:center; gap:.75rem; padding:.6rem 1rem;
+      background:var(--glass-bg); border-bottom:1px solid var(--glass-border);
+      backdrop-filter:var(--glass-blur); flex-shrink:0; flex-wrap:wrap;
+    }
+    .annotate-main { display:flex; flex:1; overflow:hidden; }
+    .canvas-area { flex:1; overflow:auto; background:var(--bg-deep); display:flex; align-items:center; justify-content:center; padding:1rem; }
+    .right-panel { width:260px; flex-shrink:0; background:var(--bg-surface); border-left:1px solid var(--glass-border); overflow-y:auto; display:flex; flex-direction:column; }
+    .panel-section { padding:.75rem; border-bottom:1px solid var(--glass-border); }
+    .panel-section h4 { font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); margin-bottom:.5rem; }
+    .class-pill {
+      padding:.35rem .7rem; border-radius:99px; font-size:.8rem; font-weight:600;
+      cursor:pointer; border:2px solid transparent; transition:var(--transition);
+      display:flex; align-items:center; gap:.35rem; margin-bottom:.35rem;
+    }
+    .class-pill:hover { border-color:var(--purple-600); }
+    .class-pill.selected { border-color:var(--purple-600); background:rgba(124,58,237,.2); }
+    .ann-item {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:.35rem .5rem; border-radius:var(--radius-sm); font-size:.8rem;
+      margin-bottom:.25rem; background:var(--bg-elevated);
+      cursor:pointer; transition:var(--transition);
+    }
+    .ann-item:hover { background:rgba(124,58,237,.15); }
+    .ann-item.hovered { outline:2px solid var(--purple-600); }
+    .del-ann-btn { background:none; border:none; color:var(--red-500); cursor:pointer; font-size:.9rem; }
+    #canvas-container { position:relative; user-select:none; }
+    #annotation-canvas { position:absolute; top:0; left:0; cursor:crosshair; }
+    #base-img { display:block; }
+  </style>
+</head>
+<body>
+<div class="annotate-page">
+
+  <!-- Top Bar -->
+  <div class="annotate-topbar">
+    <a id="back-link" href="/" class="btn btn-ghost btn-sm">← Back</a>
+    <span style="font-size:.875rem;color:var(--text-secondary)" id="img-name">Loading…</span>
+    <div style="display:flex;gap:.4rem;margin-left:auto;align-items:center;">
+      <button class="btn btn-ghost btn-sm" id="btn-prev" onclick="navigate(-1)">‹ Prev</button>
+      <span id="img-index" style="font-size:.8rem;color:var(--text-muted);">1 / 1</span>
+      <button class="btn btn-ghost btn-sm" id="btn-next" onclick="navigate(1)">Next ›</button>
+      <button class="btn btn-primary btn-sm" onclick="saveAnnotations()">💾 Save</button>
+    </div>
+  </div>
+
+  <div class="annotate-main">
+
+    <!-- Canvas Area -->
+    <div class="canvas-area" id="canvas-area">
+      <div id="canvas-container">
+        <img id="base-img" src="" alt=""/>
+        <canvas id="annotation-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <div class="panel-section">
+        <h4>Class</h4>
+        <div id="class-list"></div>
+      </div>
+      <div class="panel-section">
+        <h4>Annotations (<span id="ann-count">0</span>)</h4>
+        <div id="ann-list"></div>
+        <button class="btn btn-sm btn-danger" style="width:100%;margin-top:.5rem;" onclick="clearAll()">Clear All</button>
+      </div>
+      <div class="panel-section">
+        <h4 style="margin-bottom:.5rem;">Instructions</h4>
+        <p style="font-size:.75rem;color:var(--text-secondary);line-height:1.6;">
+          • Drag to draw a box<br/>
+          • Select a class first<br/>
+          • Hover list item to highlight<br/>
+          • Click 🗑 to delete annotation<br/>
+          • Press <kbd style="background:var(--bg-elevated);padding:1px 5px;border-radius:3px;font-size:.7rem;">S</kbd> to save
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="/js/api.js"></script>
+<script src="/js/annotate.js"></script>
+</body>
+</html>
